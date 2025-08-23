@@ -14,9 +14,8 @@ namespace ITI_EFCore
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            
             optionsBuilder.UseSqlServer(
-                @"Data Source=DESKTOP-UT0B80T;Initial Catalog=ITI_DB;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;");
+                @"Data Source=DESKTOP-UT0B80T;Initial Catalog=ITI_DB2;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -32,6 +31,12 @@ namespace ITI_EFCore
             
             modelBuilder.Entity<Stud_Course>().HasKey(sc => new { sc.stud_ID, sc.Course_ID });
             modelBuilder.Entity<Course_Inst>().HasKey(ci => new { ci.inst_ID, ci.Course_ID });
+
+            // One-to-One Department $ Instructor
+            modelBuilder.Entity<Department>()
+                .HasOne(d => d.Instructor)
+                .WithOne(i => i.Department)
+                .HasForeignKey<Department>(d => d.Ins_ID);
         }
     }
 }

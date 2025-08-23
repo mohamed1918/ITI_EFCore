@@ -28,6 +28,9 @@ namespace ITI_EFCore
 
         [Column(TypeName = "date")]
         public DateTime HiringDate { get; set; }
+
+        // One-to-One
+        public Instructor Instructor { get; set; }
     }
 
     
@@ -48,6 +51,9 @@ namespace ITI_EFCore
         public string Adress { get; set; }
         public decimal HourRateBouns { get; set; }
         public int Dept_ID { get; set; }
+
+        // One-to-One
+        public Department Department { get; set; }
     }
 
     public class Topic

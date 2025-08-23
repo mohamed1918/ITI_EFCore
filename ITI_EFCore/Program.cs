@@ -1,14 +1,16 @@
-﻿namespace ITI_EFCore
+﻿using System;
+using System.Linq;
+
+namespace ITI_EFCore
 {
-    internal class Program
+    class Program
     {
         static void Main(string[] args)
         {
             using var context = new ITIContext();
 
             #region Student CRUD
-            Console.WriteLine("Student CRUD ");
-
+            Console.WriteLine(" Student CRUD ");
             var st = new Student { FName = "Ali", LName = "Ahmed", Address = "Cairo", Age = 22, Dep_Id = 1 };
             context.Students.Add(st);
             context.SaveChanges();
@@ -25,8 +27,7 @@
             #endregion
 
             #region Department CRUD
-            Console.WriteLine("\nDepartment CRUD ");
-
+            Console.WriteLine("\n Department CRUD ");
             var dep = new Department { Name = "Computer Science", Ins_ID = 1, HiringDate = DateTime.Now };
             context.Departments.Add(dep);
             context.SaveChanges();
@@ -44,7 +45,6 @@
 
             #region Course CRUD
             Console.WriteLine("\n Course CRUD ");
-
             var crs = new Course { Name = "C# Programming", Description = "Intro to C#", Duration = 60, Top_ID = 1 };
             context.Courses.Add(crs);
             context.SaveChanges();
@@ -61,8 +61,7 @@
             #endregion
 
             #region Instructor CRUD
-            Console.WriteLine("\nInstructor CRUD");
-
+            Console.WriteLine("\n Instructor CRUD ");
             var inst = new Instructor { Name = "Mohamed", Salary = 10000, Adress = "Cairo", HourRateBouns = 150, Dept_ID = 1 };
             context.Instructors.Add(inst);
             context.SaveChanges();
@@ -79,8 +78,7 @@
             #endregion
 
             #region Topic CRUD
-            Console.WriteLine("\nTopic CRUD");
-
+            Console.WriteLine("\n Topic CRUD ");
             var topic = new Topic { Name = "Databases" };
             context.Topics.Add(topic);
             context.SaveChanges();
@@ -97,8 +95,7 @@
             #endregion
 
             #region Stud_Course CRUD
-            Console.WriteLine("\nStud_Course CRUD");
-
+            Console.WriteLine("\n Stud_Course CRUD ");
             var sc = new Stud_Course { stud_ID = 1, Course_ID = 1, Grade = 90 };
             context.StudCourses.Add(sc);
             context.SaveChanges();
@@ -115,8 +112,7 @@
             #endregion
 
             #region Course_Inst CRUD
-            Console.WriteLine("\nCourse_Inst CRUD");
-
+            Console.WriteLine("\n Course_Inst CRUD ");
             var ci = new Course_Inst { inst_ID = 1, Course_ID = 1, Evaluate = "Excellent" };
             context.CourseInsts.Add(ci);
             context.SaveChanges();
@@ -132,7 +128,7 @@
             context.SaveChanges();
             #endregion
 
-
+           
         }
     }
 }

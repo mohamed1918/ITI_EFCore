@@ -89,6 +89,9 @@ namespace ITI_EFCore.Migrations
 
                     b.HasKey("ID");
 
+                    b.HasIndex("Ins_ID")
+                        .IsUnique();
+
                     b.ToTable("Departments");
                 });
 
@@ -184,6 +187,23 @@ namespace ITI_EFCore.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("Topics");
+                });
+
+            modelBuilder.Entity("ITI_EFCore.Department", b =>
+                {
+                    b.HasOne("ITI_EFCore.Instructor", "Instructor")
+                        .WithOne("Department")
+                        .HasForeignKey("ITI_EFCore.Department", "Ins_ID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Instructor");
+                });
+
+            modelBuilder.Entity("ITI_EFCore.Instructor", b =>
+                {
+                    b.Navigation("Department")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
